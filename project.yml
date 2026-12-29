@@ -1,0 +1,46 @@
+name: TinyASR
+options:
+  bundleIdPrefix: cc.wangii.tinyasr
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+targets:
+  TinyASR:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TinyASR
+        NSMicrophoneUsageDescription: 用于语音识别
+        UILaunchScreen: {}
+    dependencies:
+      - target: TinyKeyboard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.wangii.tinyasr.app
+  TinyKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: TinyASR 键盘
+        NSMicrophoneUsageDescription: 测试键盘录音权限
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: zh-Hans
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.wangii.tinyasr.app.keyboard
+        APPLICATION_EXTENSION_API_ONLY: YES
